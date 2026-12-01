@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const p = PT_GUIDES.find((p) => p.slug === slug);
   return p
-    ? portugueseMetadata(`/pt/guias/${slug}`, p.title, p.description, true)
+    ? portugueseMetadata(`/pt/guias/${slug}`, p.title, p.description, true, p.date)
     : { title: "Guia não encontrado" };
 }
 

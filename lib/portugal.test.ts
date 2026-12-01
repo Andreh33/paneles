@@ -6,7 +6,7 @@ import {
   TRANSLATED_PRODUCT_SLUGS,
 } from "@/lib/locale-paths";
 import { PRODUCTS } from "@/lib/products";
-import { PT_GUIDES, PT_PRODUCTS } from "@/lib/portugal";
+import { PT_GUIDES, PT_PRODUCTS, portugueseMetadata } from "@/lib/portugal";
 
 describe("Portuguese discovery and language equivalents", () => {
   it("preserves the catalogue's explicitly chosen commercial name", () => {
@@ -27,7 +27,7 @@ describe("Portuguese discovery and language equivalents", () => {
     const translated = entries.filter((entry) =>
       entry.url.includes("/pt/guias/"),
     );
-    expect(translated).toHaveLength(8);
+    expect(translated).toHaveLength(18);
     for (const pt of translated) {
       const languages = pt.alternates?.languages;
       expect(languages?.["pt-PT"]).toBe(pt.url);
@@ -44,7 +44,7 @@ describe("Portuguese discovery and language equivalents", () => {
     expect(new Set(regions.map((entry) => entry.url)).size).toBe(6);
   });
   it("falls back to an entry page without announcing nonexistent translations", () => {
-    const path = "/sobre-nosotros/condensacion-panel-sandwich";
+    const path = "/sobre-nosotros/panel-sandwich-acustico";
     expect(getLanguageSwitchPath(path)).toBe("/pt");
     expect(getLocaleAlternates(path).languages).toBeUndefined();
     expect(getLanguageSwitchPath("/pt/zonas/beja")).toBe("/");
@@ -62,6 +62,15 @@ describe("Portuguese discovery and language equivalents", () => {
       const translated = `/pt/guias/${guide.slug}`;
       expect(getLanguageSwitchPath(source)).toBe(translated);
       expect(getLanguageSwitchPath(translated)).toBe(source);
+    }
+  });
+  it("keeps publication dates consistent between each article and discovery metadata", () => {
+    const entries = sitemap();
+    for (const guide of PT_GUIDES) {
+      const path = `/pt/guias/${guide.slug}`;
+      expect(entries.find(entry => entry.url.endsWith(path))?.lastModified).toEqual(new Date(guide.date));
+      const metadata = portugueseMetadata(path, guide.title, guide.description, true, guide.date);
+      expect(metadata.openGraph).toMatchObject({ publishedTime: guide.date });
     }
   });
 });

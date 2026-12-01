@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { POSTS } from "@/lib/blog";
 import { PRODUCTS } from "@/lib/products";
 import { SITE } from "@/lib/site";
-import { portugalPaths, PT_PUBLICATION_DATE } from "@/lib/portugal";
+import { portugalPaths, PT_PUBLICATION_DATE, PT_GUIDES } from "@/lib/portugal";
 import { getLocaleAlternates } from "@/lib/locale-paths";
 
 const STATIC_ROUTES: Array<{
@@ -69,7 +69,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // sitemap único con lastmod honesto por URL (posts) y estable (páginas).
   const portuguese: MetadataRoute.Sitemap = portugalPaths().map(path => ({
     url: `${SITE.url}${path}`,
-    lastModified: new Date(PT_PUBLICATION_DATE),
+    lastModified: new Date(
+      PT_GUIDES.find(guide => path === `/pt/guias/${guide.slug}`)?.date
+        ?? (path === "/pt" || path === "/pt/guias" ? PT_GUIDES[0].date : PT_PUBLICATION_DATE)
+    ),
     changeFrequency: "monthly",
     priority: path === "/pt" ? 0.9 : 0.6,
   }));

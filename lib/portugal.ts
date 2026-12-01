@@ -3,11 +3,12 @@ import { SITE } from "@/lib/site";
 import { getLocaleAlternates } from "@/lib/locale-paths";
 import { guidesPart1 } from "@/lib/pt/guides-part-1";
 import { guidesPart2 } from "@/lib/pt/guides-part-2";
+import { guidesDecember2026 } from "@/lib/pt/guides-20261201";
 import { PT_REGIONS } from "@/lib/pt/regions";
 import { PT_PRODUCTS } from "@/lib/pt/products";
 export { ptWhatsApp } from "@/lib/pt/contact";
 
-export const PT_GUIDES = [...guidesPart1, ...guidesPart2];
+export const PT_GUIDES = [...guidesDecember2026, ...guidesPart1, ...guidesPart2];
 export { PT_REGIONS, PT_PRODUCTS };
 export const PT_PUBLICATION_DATE = "2026-10-25";
 
@@ -16,6 +17,7 @@ export function portugueseMetadata(
   title: string,
   description: string,
   article = false,
+  publicationDate = PT_PUBLICATION_DATE,
 ): Metadata {
   return {
     title: { absolute: `${title} | Panelex` },
@@ -29,7 +31,7 @@ export function portugueseMetadata(
       locale: "pt_PT",
       type: article ? "article" : "website",
       images: [{ url: "/pt/opengraph-image", width: 1200, height: 630 }],
-      ...(article ? { publishedTime: PT_PUBLICATION_DATE } : {}),
+      ...(article ? { publishedTime: publicationDate } : {}),
     },
     twitter: { card: "summary_large_image", title, description },
   };

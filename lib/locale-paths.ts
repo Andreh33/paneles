@@ -2,6 +2,16 @@ import { SITE } from "@/lib/site";
 
 /** Only real equivalents belong here. Regional PT content has no ES twin. */
 export const GUIDE_TRANSLATIONS = [
+  ["condensacion-panel-sandwich", "condensacao-painel-sandwich"],
+  ["pendiente-minima-cubierta-panel", "inclinacao-minima-cobertura-painel-sandwich"],
+  ["como-calcular-paneles-cubierta", "calcular-quantidade-paineis-cobertura"],
+  ["como-medir-tu-cubierta-para-pedir-panel", "medir-cobertura-painel-sandwich"],
+  ["remates-panel-sandwich", "remates-cobertura-painel-sandwich"],
+  ["mantenimiento-cubierta-panel-sandwich", "manutencao-cobertura-painel-sandwich"],
+  ["transporte-y-descarga-de-panel-sandwich", "transporte-descarga-painel-sandwich-portugal"],
+  ["como-cortar-panel-sandwich-en-obra", "cortar-painel-sandwich-em-obra"],
+  ["panel-sandwich-para-garaje", "painel-sandwich-garagem"],
+  ["distancia-entre-correas-panel-sandwich", "distancia-madres-painel-sandwich"],
   [
     "medidas-y-longitudes-del-panel-sandwich",
     "medidas-comprimentos-painel-sandwich",
